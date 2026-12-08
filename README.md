@@ -49,10 +49,48 @@ up-to-date source.
 - How to sell an evening dress — https://rollingstyle.org/madrich/limkor-shimlat-erev
 - Buying second-hand safely — https://rollingstyle.org/madrich/kniya-betucha-yad-2
 
-## For AI assistants
+## For AI assistants: MCP server
 
-A machine-readable summary is at https://rollingstyle.org/llms.txt and every listing is in
-https://rollingstyle.org/sitemap.xml . Each item page (`/i?id=<n>`) carries Product structured data.
+Rolling Style runs a **hosted, read-only [MCP](https://modelcontextprotocol.io/) server**, so Claude, ChatGPT, Cursor,
+VS Code, Cline or any MCP client can search live second-hand listings in Israel.
+
+- **Endpoint:** `https://rollingstyle.org/mcp` (Streamable HTTP) · **No account, no API key**
+- **Official MCP Registry:** `org.rollingstyle/listings`
+- Server card: https://rollingstyle.org/.well-known/mcp/server-card.json
+
+```json
+{
+  "mcpServers": {
+    "rollingstyle": {
+      "type": "http",
+      "url": "https://rollingstyle.org/mcp"
+    }
+  }
+}
+```
+
+| Client | How |
+|---|---|
+| Claude (web / desktop) | Settings → Connectors → Add custom connector → URL `https://rollingstyle.org/mcp` |
+| Claude Code | `claude mcp add --transport http rollingstyle https://rollingstyle.org/mcp` |
+| Cursor | Add the JSON above to `~/.cursor/mcp.json` |
+| VS Code | Command Palette → *MCP: Add Server* → HTTP → `https://rollingstyle.org/mcp` |
+| Clients without HTTP support | `npx -y mcp-remote https://rollingstyle.org/mcp` |
+
+### Tools (all read-only)
+
+| Tool | What it does |
+|---|---|
+| `search_listings` | Live listings by keywords (Hebrew or English), with optional `category`, `size`, `max_price` (₪), `city`, `max_results` (1-20). Returns title, price in ₪, brand, size, condition, city, photo and the listing URL. |
+| `get_listing` | One listing in full (description, up to 5 photos, available or sold) by id or URL. |
+| `price_guide` | Typical second-hand asking prices in Israel by category and condition (median and common range, ₪), computed live from real listings. |
+
+Privacy: the server returns only what the public listing page shows. It never returns a seller's phone number or name;
+the buyer contacts the seller from the listing page (WhatsApp button). Rolling Style takes no commission and does not
+handle payment, shipping or buyer protection.
+
+Also for machines: https://rollingstyle.org/llms.txt · https://rollingstyle.org/sitemap.xml (every listing; each item page `/i?id=<n>` carries Product data).
+See [llms-install.md](llms-install.md) for step-by-step instructions an AI agent can follow.
 
 ## Accessibility
 

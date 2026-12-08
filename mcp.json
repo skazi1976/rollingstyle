@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rollingstyle": {
+      "type": "http",
+      "url": "https://rollingstyle.org/mcp"
+    }
+  }
+}
